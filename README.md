@@ -6,7 +6,7 @@ Site: https://elvisk2079-ux.github.io/Go-getter-3/
 
 - Shops — shops, things you can buy, describing shops (too / not … enough / as … as)
 - Holidays — going on holiday: explore a city, go camping/cycling/hiking, boat/day trip, guided tour, snorkelling, beach, local food (8 games: flashcards with audio, memory, matching, gap-fill, quiz, word order, listening, speed round)
-- I Didn't Know That (стр. 36) — 19 idioms/phrases from the Nicholses' holiday story: go away on holiday, have a plane to catch, take out the rubbish, forget it, weird, close a suitcase, what on earth is this, give someone a hand, get into the taxi… (flashcards + 8 drills: match, listen, meaning quiz, gap-fill, word order, translate, true/false, word-or-phrase sort; built from `src/packs/4-story36.js` via the engine)
+- I Didn't Know That (стр. 36) — 19 idioms/phrases from the Nicholses' holiday story, split into two parts with a hub page (`story36.html`): Part 1 (10 words, `story36-part1.html`), Part 2 (9 words, `story36-part2.html`), and all 19 together for review (`story36-all.html`). Each part: flashcards + 8 drills (match, listen, meaning quiz, gap-fill, word order, translate, true/false, word-or-phrase sort), built via the engine from `src/packs/4-story36-part1.js` / `-part2.js` / `-all.js`.
 - `src/` — sources and build scripts (`sh src/build_all.sh`)
 
 Pictures: [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, Apache License 2.0.

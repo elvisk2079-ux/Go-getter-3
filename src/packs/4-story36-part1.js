@@ -1,9 +1,9 @@
-// TITLE: I Didn't Know That
-// EYEBROW: Go Getter 3 · 6 класс · Vocabulary · Story · стр. 36
-// SUB: 19 слов и выражений из истории про отъезд Николсов в отпуск: go away on holiday, have a plane to catch, take out the rubbish, give someone a hand… Карточки, потом много заданий с проверкой.
-// BOARD: Твои слова и выражения
-// HOME: ../index.html
-const META = { ls: "gg3-story36" };
+// TITLE: I Didn't Know That — Часть 1
+// EYEBROW: Go Getter 3 · 6 класс · Vocabulary · Story · стр. 36 · Часть 1 из 2
+// SUB: Первые 10 слов и выражений из истории: go away on holiday, have a plane to catch, passport, stairs, Here they are!, take out the rubbish, hear, Forget it!, weird, close a suitcase.
+// BOARD: Твои слова — Часть 1
+// HOME: story36.html
+const META = { ls: "gg3-story36-part1" };
 const P = [
   { id: "holiday2", phrase: "go away on holiday", ru: "уехать в отпуск / на каникулы" },
   { id: "catchplane", phrase: "have a plane to catch", ru: "спешить на самолёт, успеть на рейс" },
@@ -14,16 +14,7 @@ const P = [
   { id: "hear", phrase: "hear", ru: "слышать" },
   { id: "forgetit", phrase: "Forget it!", ru: "Забудь! Неважно!" },
   { id: "weird", phrase: "weird", ru: "странный" },
-  { id: "closesuitcase", phrase: "close a suitcase", ru: "закрывать чемодан" },
-  { id: "full", phrase: "full", ru: "полный" },
-  { id: "takeoutstuff", phrase: "take out some stuff", ru: "вынимать, доставать вещи" },
-  { id: "whatonearth", phrase: "What on earth is this?", ru: "Да что же это такое?!" },
-  { id: "pillow", phrase: "pillow", ru: "подушка" },
-  { id: "without", phrase: "without", ru: "без" },
-  { id: "lockdoor", phrase: "lock the back door", ru: "запирать заднюю дверь" },
-  { id: "givehand", phrase: "give someone a hand", ru: "помочь кому-то" },
-  { id: "getintotaxi", phrase: "get into the taxi", ru: "сесть в такси" },
-  { id: "leavefor", phrase: "leave for the airport", ru: "отправиться (в аэропорт)" }
+  { id: "closesuitcase", phrase: "close a suitcase", ru: "закрывать чемодан" }
 ];
 const RU_ALL = P.map(p => p.ru);
 const mcqItem = (id, q, right) => ({
@@ -46,54 +37,46 @@ const DRILLS = [
       { id: "hear", t: "George says, «Sorry, Dad, I didn't {{*hear|see|catch#hear}} that.»" },
       { id: "forgetit", t: "Dad replies, «Oh, {{*forget it|catch it|take it#forgetit}}!»" },
       { id: "weird", t: "Dad says, «That's {{*weird|normal|easy#weird}}! I'm sure I closed that suitcase last night.»" },
-      { id: "closesuitcase", t: "Dad is sure he [[closed#closesuitcase]] that suitcase last night." },
-      { id: "full", t: "Harry's backpack was {{*full|empty|light#full}}, so he put some stuff in Dad's suitcase." },
-      { id: "takeoutstuff", t: "Harry [[took out#takeoutstuff]] some of his stuff and put it in that suitcase." },
-      { id: "whatonearth", t: "Dad is surprised and says, «{{*What on earth is this|What time is it|Where are we#whatonearth}}?»" },
-      { id: "pillow", t: "Harry says, «It's my {{*pillow|passport|pillowcase#pillow}}. I can't sleep without it.»" },
-      { id: "without", t: "Harry can't sleep [[without#without]] his pillow." },
-      { id: "lockdoor", t: "Dad tells Angela, «Don't forget to {{*lock the back door|open the back door|paint the back door#lockdoor}}, OK?»" },
-      { id: "givehand", t: "Dad asks the boys, «{{*Give me a hand|Give me a pillow|Give me a passport#givehand}}!»" },
-      { id: "getintotaxi", t: "Finally, the family [[got into#getintotaxi]] the taxi." },
-      { id: "leavefor", t: "Then they {{*left for the airport|left for school|left for the beach#leavefor}}." }
+      { id: "closesuitcase", t: "Dad is sure he [[closed#closesuitcase]] that suitcase last night." }
     ] },
   { type: "order", title: "Собери предложение", short: "Фразы", instr: "Нажимай на слова по порядку, чтобы получилось предложение.",
     items: [
       { id: "holiday2", q: "Мы уезжаем в отпуск сегодня.", s: "We are going away on holiday today." },
       { id: "catchplane", q: "У нас самолёт — нужно спешить!", s: "We have a plane to catch." },
+      { id: "passport", q: "Где паспорта?", s: "Where are the passports?" },
+      { id: "stairs", q: "Паспорта были на лестнице.", s: "The passports were on the stairs." },
+      { id: "heretheyare", q: "Вот они, наконец-то!", s: "Here they are at last!" },
       { id: "takeoutrubbish", q: "Пожалуйста, вынеси мусор.", s: "Please take out the rubbish." },
       { id: "hear", q: "Извини, я не расслышал этого.", s: "Sorry, I didn't hear that." },
-      { id: "closesuitcase", q: "Я закрыл чемодан вчера вечером.", s: "I closed that suitcase last night." },
-      { id: "takeoutstuff", q: "Он вынул кое-какие вещи из рюкзака.", s: "He took out some of his stuff." },
-      { id: "pillow", q: "Я не могу спать без подушки.", s: "I can't sleep without my pillow." },
-      { id: "lockdoor", q: "Не забудь запереть заднюю дверь.", s: "Don't forget to lock the back door." },
-      { id: "givehand", q: "Помогите мне, мальчики!", s: "Give me a hand, boys!" },
-      { id: "getintotaxi", q: "Они сели в такси.", s: "They got into the taxi." }
+      { id: "forgetit", q: "Да забудь ты!", s: "Oh, forget it!" },
+      { id: "weird", q: "Это странно!", s: "That's weird!" },
+      { id: "closesuitcase", q: "Я закрыл чемодан вчера вечером.", s: "I closed that suitcase last night." }
     ] },
   { type: "translate", title: "Переведи предложение", short: "Перевод", instr: "Напиши по-английски. Главное — правильное слово или фраза.",
     items: [
+      { id: "holiday2", ru: "Семья уезжает в отпуск.", en: "The family is going away on holiday.", key: "going away on holiday" },
+      { id: "catchplane", ru: "Нам нужно успеть на самолёт.", en: "We have a plane to catch.", key: "plane to catch" },
       { id: "passport", ru: "Где паспорта?", en: "Where are the passports?", key: "passports" },
       { id: "stairs", ru: "Паспорта были на лестнице.", en: "The passports were on the stairs.", key: "stairs" },
-      { id: "weird", ru: "Это странно!", en: "That's weird!", key: "weird" },
-      { id: "full", ru: "Мой рюкзак был полным.", en: "My backpack was full.", key: "full" },
-      { id: "whatonearth", ru: "Да что же это такое?", en: "What on earth is this?", key: "what on earth" },
+      { id: "heretheyare", ru: "Вот они!", en: "Here they are!", key: "here they are" },
+      { id: "takeoutrubbish", ru: "Вынеси мусор, пожалуйста.", en: "Please take out the rubbish.", key: "take out" },
+      { id: "hear", ru: "Извини, я не расслышал этого.", en: "Sorry, I didn't hear that.", key: "hear" },
       { id: "forgetit", ru: "Забудь! Это неважно.", en: "Forget it!", key: "forget it" },
-      { id: "without", ru: "Я не могу спать без подушки.", en: "I can't sleep without my pillow.", key: "without" },
-      { id: "leavefor", ru: "Они отправились в аэропорт.", en: "They left for the airport.", key: "left for" },
-      { id: "heretheyare", ru: "Вот они!", en: "Here they are!", key: "here they are" }
+      { id: "weird", ru: "Это странно!", en: "That's weird!", key: "weird" },
+      { id: "closesuitcase", ru: "Я закрыл чемодан вчера вечером.", en: "I closed that suitcase last night.", key: "closed" }
     ] },
   { type: "tf", title: "Верно или неверно?", short: "Верно?", instr: "Прочитай предложение про семью Николсов и скажи, верно это или нет.",
     items: [
       { id: "holiday2", t: "The Nicholses are going away on holiday today.", ok: true },
       { id: "catchplane", t: "Dad says they have a bus to catch.", ok: false, fix: "They have a plane to catch." },
+      { id: "passport", t: "Mum can't find the passports.", ok: true },
       { id: "stairs", t: "The passports were on the stairs a few minutes ago.", ok: true },
-      { id: "takeoutrubbish", t: "George took out the rubbish an hour ago, like Dad asked.", ok: false, fix: "George did NOT take out the rubbish — Dad asked him an hour ago, but it's still there." },
+      { id: "heretheyare", t: "Dad says 'Here they are!' when he finds the passports.", ok: true },
+      { id: "takeoutrubbish", t: "George took out the rubbish on time, like Dad asked.", ok: false, fix: "George forgot — Dad had to remind him an hour ago." },
       { id: "hear", t: "George says he didn't hear what Dad said.", ok: true },
-      { id: "closesuitcase", t: "Dad is sure he never closed that suitcase.", ok: false, fix: "Dad is sure he DID close that suitcase last night." },
-      { id: "full", t: "Harry's backpack was empty, so he had extra space.", ok: false, fix: "Harry's backpack was full, so he put some stuff in Dad's suitcase." },
-      { id: "pillow", t: "Harry can't sleep without his pillow.", ok: true },
-      { id: "lockdoor", t: "Dad asks Angela to lock the back door.", ok: true },
-      { id: "getintotaxi", t: "At the end, the family got into the taxi.", ok: true }
+      { id: "forgetit", t: "Dad gets very angry and shouts at George.", ok: false, fix: "Dad just says 'Forget it!' and lets it go." },
+      { id: "weird", t: "Dad thinks it's weird that the suitcase is open.", ok: true },
+      { id: "closesuitcase", t: "Dad is sure he never closed that suitcase.", ok: false, fix: "Dad is sure he DID close it last night." }
     ] },
   { type: "sort", title: "Слово или фраза?", short: "Группы", instr: "Разложи по группам: это одно слово или целая фраза/выражение?",
     buckets: ["🔤 одно слово", "💬 фраза / выражение"],
@@ -102,20 +85,11 @@ const DRILLS = [
       { id: "stairs", t: "stairs", b: 0 },
       { id: "hear", t: "hear", b: 0 },
       { id: "weird", t: "weird", b: 0 },
-      { id: "full", t: "full", b: 0 },
-      { id: "pillow", t: "pillow", b: 0 },
-      { id: "without", t: "without", b: 0 },
       { id: "holiday2", t: "go away on holiday", b: 1 },
       { id: "catchplane", t: "have a plane to catch", b: 1 },
       { id: "heretheyare", t: "Here they are!", b: 1 },
       { id: "takeoutrubbish", t: "take out the rubbish", b: 1 },
       { id: "forgetit", t: "Forget it!", b: 1 },
-      { id: "closesuitcase", t: "close a suitcase", b: 1 },
-      { id: "takeoutstuff", t: "take out some stuff", b: 1 },
-      { id: "whatonearth", t: "What on earth is this?", b: 1 },
-      { id: "lockdoor", t: "lock the back door", b: 1 },
-      { id: "givehand", t: "give someone a hand", b: 1 },
-      { id: "getintotaxi", t: "get into the taxi", b: 1 },
-      { id: "leavefor", t: "leave for the airport", b: 1 }
+      { id: "closesuitcase", t: "close a suitcase", b: 1 }
     ] }
 ];
