@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Going on Holiday — Go Getter 3</title>
+<style>
+  :root{
+    --bg:#eef6f7;
+    --card:#ffffff;
+    --teal-dark:#1b6b76;
+    --teal:#3fa3ad;
+    --teal-light:#aee0e6;
+    --teal-pale:#e3f3f4;
+    --ink:#1f2d2f;
+    --muted:#5c7378;
+    --good:#2f9e63;
+    --good-bg:#e4f7ec;
+    --bad:#d6563f;
+    --bad-bg:#fdeae6;
+    --gold:#c98a2b;
+    --gold-bg:#fbf0dd;
+    --radius:16px;
+    --shadow:0 6px 18px rgba(27,107,118,0.12);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    background:linear-gradient(180deg,var(--bg),#ffffff 60%);
+    color:var(--ink);
+    padding:20px 14px 60px;
+  }
+  .wrap{max-width:780px;margin:0 auto;}
+  header.top{text-align:center;margin-bottom:18px;}
+  header.top .pill{
+    display:inline-block;background:var(--teal-dark);color:#fff;
+    font-size:13px;letter-spacing:.04em;padding:5px 14px;border-radius:999px;margin-bottom:10px;
+  }
+  header.top h1{font-size:clamp(21px,5vw,28px);margin:4px 0 6px;color:var(--teal-dark);}
+  header.top p{margin:0;color:var(--muted);font-size:14.5px;}
+
+  nav.tabs{
+    display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;
+    -webkit-overflow-scrolling:touch;
+  }
+  nav.tabs button{
+    flex:0 0 auto;border:none;background:var(--teal-pale);color:var(--teal-dark);
+    font-weight:600;font-size:14px;padding:10px 14px;border-radius:12px;cursor:pointer;
+    transition:.15s;white-space:nowrap;
+  }
+  nav.tabs button.active{background:var(--teal-dark);color:#fff;box-shadow:var(--shadow);}
+
+  section.panel{display:none;background:var(--card);border-radius:var(--radius);
+    padding:22px 18px 26px;box-shadow:var(--shadow);animation:fade .25s ease;}
+  section.panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  h2.panel-title{margin:0 0 4px;font-size:19px;color:var(--teal-dark);}
+  p.panel-sub{margin:0 0 18px;color:var(--muted);font-size:14.5px;}
+
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center;}
+  button.action{
+    border:none;background:var(--teal-dark);color:#fff;font-weight:600;font-size:15px;
+    padding:12px 20px;border-radius:12px;cursor:pointer;transition:.15s;
+  }
+  button.action:hover{background:var(--teal);}
+  button.action.secondary{background:#fff;color:var(--teal-dark);border:2px solid var(--teal-light);}
+  button.action.sound{background:var(--gold);padding:12px 16px;}
+  button.action.sound:hover{background:#b4791f;}
+  button.action:disabled{opacity:.45;cursor:default;}
+
+  .score-banner{display:none;margin-top:16px;padding:12px 16px;border-radius:12px;font-weight:600;font-size:15px;}
+  .score-banner.show{display:block;}
+  .score-banner.great{background:var(--good-bg);color:var(--good);}
+  .score-banner.ok{background:var(--gold-bg);color:var(--gold);}
+  .score-banner.retry{background:var(--bad-bg);color:var(--bad);}
+
+  footer.credit{text-align:center;margin-top:26px;color:var(--muted);font-size:12.5px;}
+
+  /* ===== Tab 1: Flashcards ===== */
+  .flash-counter{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:10px;}
+  .flashcard{
+    background:linear-gradient(160deg,var(--teal-pale),#fff);
+    border:2px solid var(--teal-light);
+    border-radius:18px;
+    min-height:170px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:26px 16px;cursor:pointer;user-select:none;
+    position:relative;
+  }
+  .flashcard .face-en{font-size:clamp(19px,5vw,24px);font-weight:700;color:var(--teal-dark);}
+  .flashcard .face-ru{font-size:clamp(17px,4.5vw,21px);font-weight:600;color:var(--gold);display:none;}
+  .flashcard.flipped .face-en{display:none;}
+  .flashcard.flipped .face-ru{display:block;}
+  .flashcard .hint{position:absolute;bottom:10px;right:14px;font-size:12px;color:var(--muted);}
+  .flash-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap;}
+
+  /* ===== Tab 2: Memory ===== */
+  .memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  @media (max-width:480px){.memory-grid{grid-template-columns:repeat(3,1fr);}}
+  .mem-card{
+    background:var(--teal-dark);color:transparent;border-radius:10px;
+    min-height:62px;display:flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:600;text-align:center;padding:6px 4px;cursor:pointer;
+    transition:.15s;user-select:none;
+  }
+  .mem-card.open{background:var(--teal-pale);color:var(--teal-dark);border:2px solid var(--teal);}
+  .mem-card.matched{background:var(--good-bg);color:var(--good);border:2px solid var(--good);pointer-events:none;}
+  .mem-status{text-align:center;color:var(--muted);font-size:13.5px;margin-top:12px;}
+
+  /* ===== Tab 3: matching ===== */
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;}
+  .match-col{display:flex;flex-direction:column;gap:10px;}
+  .match-item{
+    border:2px solid var(--teal-light);background:var(--teal-pale);border-radius:12px;
+    padding:13px 12px;font-size:14.5px;cursor:pointer;text-align:left;user-select:none;
+    transition:.15s;min-height:48px;display:flex;align-items:center;
+  }
+  .match-item:active{transform:scale(.98);}
+  .match-item.selected{border-color:var(--teal);background:#d7eff1;box-shadow:0 0 0 2px var(--teal-light);}
+  .match-item.correct{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:600;}
+  .match-item.wrong{border-color:var(--bad);background:var(--bad-bg);animation:shake .3s;}
+  .match-item.matched-dim{opacity:.45;pointer-events:none;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+  @media (max-width:420px){.match-item{font-size:13px;padding:11px 8px;}}
+
+  /* ===== Tab 4: gap fill ===== */
+  .gap-item{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #eef2f2;}
+  .gap-item:last-child{border-bottom:none;}
+  .gap-sentence{font-size:15.5px;line-height:1.55;margin-bottom:8px;}
+  select.gap-select{
+    font-size:15px;padding:9px 10px;border-radius:10px;border:2px solid var(--teal-light);
+    background:#fff;color:var(--ink);min-width:190px;max-width:100%;
+  }
+  select.gap-select.correct{border-color:var(--good);background:var(--good-bg);}
+  select.gap-select.wrong{border-color:var(--bad);background:var(--bad-bg);}
+
+  /* ===== Tab 5: quiz / Tab 7 listen / Tab 8 speed (shared option style) ===== */
+  .quiz-q{margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid #eef2f2;}
+  .quiz-q:last-child{border-bottom:none;}
+  .quiz-q .q-text{font-size:15.5px;margin-bottom:10px;font-weight:600;}
+  .quiz-opts{display:flex;flex-direction:column;gap:8px;}
+  .quiz-opt{
+    border:2px solid var(--teal-light);background:var(--teal-pale);border-radius:12px;
+    padding:12px 14px;font-size:15px;cursor:pointer;text-align:left;transition:.15s;min-height:46px;
+  }
+  .quiz-opt.chosen{border-color:var(--teal);background:#d7eff1;}
+  .quiz-opt.correct{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:600;}
+  .quiz-opt.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad);}
+  .quiz-opt.disabled{pointer-events:none;}
+
+  /* ===== Tab 6: scramble ===== */
+  .scramble-target{
+    display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:10px;
+    border:2px dashed var(--teal-light);border-radius:12px;margin-bottom:14px;background:var(--teal-pale);
+  }
+  .scramble-pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .word-chip{
+    background:var(--teal-dark);color:#fff;padding:10px 14px;border-radius:10px;
+    font-size:15px;cursor:pointer;user-select:none;transition:.15s;
+  }
+  .word-chip:hover{background:var(--teal);}
+  .word-chip.placed{background:#cfe9eb;color:var(--teal-dark);}
+  .scramble-status{color:var(--muted);font-size:13.5px;margin-top:4px;}
+  .scramble-counter{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:10px;}
+
+  /* ===== Tab 8: speed round ===== */
+  .speed-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;color:var(--muted);flex-wrap:wrap;gap:8px;}
+  .speed-timerbar{height:8px;border-radius:5px;background:var(--teal-light);overflow:hidden;margin-bottom:16px;}
+  .speed-timerbar .fill{height:100%;background:var(--teal-dark);width:100%;transition:width .1s linear;}
+  .speed-q{font-size:clamp(19px,5vw,23px);font-weight:700;color:var(--teal-dark);text-align:center;margin-bottom:16px;}
+  .speed-opts{display:flex;flex-direction:column;gap:8px;}
+  .speed-result{text-align:center;padding:26px 10px;}
+  .speed-result .big{font-size:40px;font-weight:800;color:var(--teal-dark);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="pill">GO GETTER 3 · стр. 35</span>
+    <h1>Going on Holiday — Vocabulary</h1>
+    <p>8 интерактивных упражнений для запоминания лексики «Going on holiday»</p>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="active" data-tab="t1">1. Карточки</button>
+    <button data-tab="t2">2. Парочки</button>
+    <button data-tab="t3">3. Собери пару</button>
+    <button data-tab="t4">4. Пропуски</button>
+    <button data-tab="t5">5. Тест</button>
+    <button data-tab="t6">6. Собери слово</button>
+    <button data-tab="t7">7. Аудирование</button>
+    <button data-tab="t8">8. Скорость</button>
+  </nav>
+
+  <!-- TAB 1: FLASHCARDS -->
+  <section class="panel active" id="t1">
+    <h2 class="panel-title">Flashcards</h2>
+    <p class="panel-sub">Нажми 🔊, чтобы услышать произношение. Нажми на карточку, чтобы увидеть перевод.</p>
+    <div class="flash-counter" id="flashCounter"></div>
+    <div class="flashcard" id="flashCard">
+      <div class="face-en" id="flashEn"></div>
+      <div class="face-ru" id="flashRu"></div>
+      <div class="hint">👆 нажми, чтобы перевернуть</div>
+    </div>
+    <div class="flash-nav">
+      <button class="action secondary" id="flashPrev">← Назад</button>
+      <button class="action sound" id="flashSound">🔊 Произношение</button>
+      <button class="action secondary" id="flashShuffle">🔀 Перемешать</button>
+      <button class="action" id="flashNext">Дальше →</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: MEMORY -->
+  <section class="panel" id="t2">
+    <h2 class="panel-title">Memory — найди пары</h2>
+    <p class="panel-sub">Открой две карточки: английскую фразу и её перевод. Если пара верна — карточки останутся открытыми.</p>
+    <div class="memory-grid" id="memGrid"></div>
+    <div class="mem-status" id="memStatus"></div>
+    <div class="btn-row">
+      <button class="action secondary" id="memReset">Начать заново</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: MATCHING -->
+  <section class="panel" id="t3">
+    <h2 class="panel-title">Match the phrases</h2>
+    <p class="panel-sub">Нажми на английское словосочетание слева, затем на его перевод справа.</p>
+    <div class="match-grid">
+      <div class="match-col" id="matchLeft"></div>
+      <div class="match-col" id="matchRight"></div>
+    </div>
+    <div class="score-banner" id="score3"></div>
+    <div class="btn-row">
+      <button class="action secondary" id="reset3">Начать заново</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: GAP FILL -->
+  <section class="panel" id="t4">
+    <h2 class="panel-title">Fill in the gaps</h2>
+    <p class="panel-sub">Выбери подходящее словосочетание из списка для каждого предложения.</p>
+    <div id="gapList"></div>
+    <div class="score-banner" id="score4"></div>
+    <div class="btn-row">
+      <button class="action" id="check4">Проверить</button>
+      <button class="action secondary" id="reset4">Начать заново</button>
+    </div>
+  </section>
+
+  <!-- TAB 5: QUIZ -->
+  <section class="panel" id="t5">
+    <h2 class="panel-title">Choose the correct word</h2>
+    <p class="panel-sub">Выбери правильный вариант (explore / go / try) для каждого вопроса.</p>
+    <div id="quizList"></div>
+    <div class="score-banner" id="score5"></div>
+    <div class="btn-row">
+      <button class="action" id="check5">Проверить</button>
+      <button class="action secondary" id="reset5">Начать заново</button>
+    </div>
+  </section>
+
+  <!-- TAB 6: SCRAMBLE -->
+  <section class="panel" id="t6">
+    <h2 class="panel-title">Собери слово</h2>
+    <p class="panel-sub">Перевод показан ниже. Нажимай на слова по порядку, чтобы собрать правильную фразу.</p>
+    <div class="scramble-counter" id="scrCounter"></div>
+    <div class="scramble-target" id="scrTarget"></div>
+    <div class="scramble-pool" id="scrPool"></div>
+    <div class="scramble-status" id="scrStatus"></div>
+    <div class="btn-row">
+      <button class="action secondary" id="scrClear">Очистить</button>
+      <button class="action" id="scrCheck">Проверить</button>
+      <button class="action secondary" id="scrNext">Дальше →</button>
+    </div>
+  </section>
+
+  <!-- TAB 7: LISTENING -->
+  <section class="panel" id="t7">
+    <h2 class="panel-title">Аудирование</h2>
+    <p class="panel-sub">Нажми 🔊, прослушай фразу и выбери правильный перевод.</p>
+    <div class="scramble-counter" id="lisCounter"></div>
+    <div class="btn-row" style="margin-top:0;margin-bottom:16px;">
+      <button class="action sound" id="lisSound">🔊 Слушать</button>
+    </div>
+    <div class="quiz-opts" id="lisOpts"></div>
+    <div class="score-banner" id="score7"></div>
+    <div class="btn-row">
+      <button class="action secondary" id="lisNext">Дальше →</button>
+      <button class="action secondary" id="lisReset">Начать заново</button>
+    </div>
+  </section>
+
+  <!-- TAB 8: SPEED ROUND -->
+  <section class="panel" id="t8">
+    <h2 class="panel-title">Скорость — тест на время</h2>
+    <p class="panel-sub">10 вопросов, на каждый — 8 секунд. Выбери перевод как можно быстрее!</p>
+    <div id="speedGame">
+      <div class="speed-top"><span id="speedProgress">Вопрос 1 / 10</span><span id="speedScore">Счёт: 0</span></div>
+      <div class="speed-timerbar"><div class="fill" id="speedFill"></div></div>
+      <div class="speed-q" id="speedQ"></div>
+      <div class="speed-opts" id="speedOpts"></div>
+    </div>
+    <div class="speed-result" id="speedResult" style="display:none;">
+      <div class="big" id="speedFinalScore"></div>
+      <p id="speedFinalMsg" style="color:var(--muted);"></p>
+    </div>
+    <div class="btn-row">
+      <button class="action secondary" id="speedStart">Начать / Начать заново</button>
+    </div>
+  </section>
+
+  <footer class="credit">Chemodanchik — English Teacher's Suitcase · Go Getter 3, p.35</footer>
+</div>
+
+<script>
+/* ============ DATA ============ */
+// Full textbook forms (used for the Matching exercise)
+const PHRASES = [
+  { en: "explore an area / a city / a town", ru: "исследовать местность / город" },
+  { en: "go camping", ru: "ходить в поход (с палаткой)" },
+  { en: "go cycling", ru: "кататься на велосипеде" },
+  { en: "go hiking", ru: "ходить в пеший поход" },
+  { en: "go on a boat trip", ru: "отправиться в поездку на лодке" },
+  { en: "go on a day trip", ru: "съездить на однодневную экскурсию" },
+  { en: "go on a guided tour", ru: "пойти на экскурсию с гидом" },
+  { en: "go snorkelling", ru: "заниматься сноркелингом (плавать с трубкой)" },
+  { en: "go to the beach", ru: "пойти на пляж" },
+  { en: "try the local food", ru: "попробовать местную еду" }
+];
+
+// Simplified spoken forms — used for flashcards, memory, scramble, listening, speed round
+const WORDS = [
+  { en: "explore a city", ru: "исследовать город" },
+  { en: "go camping", ru: "ходить в поход" },
+  { en: "go cycling", ru: "кататься на велосипеде" },
+  { en: "go hiking", ru: "ходить в пеший поход" },
+  { en: "go on a boat trip", ru: "поездка на лодке" },
+  { en: "go on a day trip", ru: "однодневная экскурсия" },
+  { en: "go on a guided tour", ru: "экскурсия с гидом" },
+  { en: "go snorkelling", ru: "плавать с трубкой" },
+  { en: "go to the beach", ru: "пойти на пляж" },
+  { en: "try the local food", ru: "попробовать местную еду" }
+];
+
+const GAPS = [
+  { before: "We only have one day in Rome, so let's", after: "to see the main sights.", answer: "explore the city", wrong: ["go camping", "try the local food"] },
+  { before: "Every August my family loves to", after: "in the forest near the lake.", answer: "go camping", wrong: ["go on a boat trip", "go to the beach"] },
+  { before: "The coastal path is perfect if you want to", after: "along the sea.", answer: "go cycling", wrong: ["go hiking", "go snorkelling"] },
+  { before: "We decided to", after: "up the mountain before sunrise.", answer: "go hiking", wrong: ["go cycling", "go on a day trip"] },
+  { before: "On Saturday we're going to", after: "around the small islands.", answer: "go on a boat trip", wrong: ["go on a guided tour", "go snorkelling"] },
+  { before: "We're planning a", after: "to the famous waterfall.", answer: "go on a day trip", wrong: ["go on a boat trip", "explore the city"] },
+  { before: "I'd really like to", after: "of the old castle — I want to learn its history.", answer: "go on a guided tour", wrong: ["go camping", "go hiking"] },
+  { before: "In Thailand you can", after: "near the coral reef — the fish are amazing!", answer: "go snorkelling", wrong: ["go cycling", "go on a guided tour"] },
+  { before: "It's so hot today — let's", after: "and swim in the sea.", answer: "go to the beach", wrong: ["go camping", "go on a day trip"] },
+  { before: "Don't forget to", after: "whenever you travel abroad.", answer: "try the local food", wrong: ["explore the city", "go to the beach"] }
+];
+
+const QUIZ = [
+  { text: "Let's ___ an area we've never seen before.", options: ["explore", "go", "try"], answer: "explore" },
+  { text: "We're going to ___ camping this weekend.", options: ["explore", "go", "try"], answer: "go" },
+  { text: "You should definitely ___ the local food here!", options: ["explore", "go", "try"], answer: "try" },
+  { text: "They want to ___ on a guided tour of the museum.", options: ["explore", "go", "try"], answer: "go" },
+  { text: "I'd love to ___ snorkelling near the reef.", options: ["explore", "go", "try"], answer: "go" },
+  { text: "Can we ___ the old town together?", options: ["explore", "go", "try"], answer: "explore" },
+  { text: "Did you ___ the street food at the market?", options: ["explore", "go", "try"], answer: "try" },
+  { text: "We're planning to ___ on a day trip to the coast.", options: ["explore", "go", "try"], answer: "go" }
+];
+
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function speak(text){
+  if (!('speechSynthesis' in window)) { alert('Озвучивание не поддерживается этим браузером.'); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB';
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+/* ============ TABS ============ */
+document.querySelectorAll('#tabs button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('section.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ============ TAB 1: FLASHCARDS ============ */
+let flashOrder = WORDS.map((_,i)=>i);
+let flashPos = 0;
+function renderFlash(){
+  const idx = flashOrder[flashPos];
+  document.getElementById('flashEn').textContent = WORDS[idx].en;
+  document.getElementById('flashRu').textContent = WORDS[idx].ru;
+  document.getElementById('flashCard').classList.remove('flipped');
+  document.getElementById('flashCounter').textContent = `Карточка ${flashPos+1} из ${WORDS.length}`;
+}
+document.getElementById('flashCard').addEventListener('click', ()=>{
+  document.getElementById('flashCard').classList.toggle('flipped');
+});
+document.getElementById('flashNext').addEventListener('click', ()=>{
+  flashPos = (flashPos+1) % WORDS.length; renderFlash();
+});
+document.getElementById('flashPrev').addEventListener('click', ()=>{
+  flashPos = (flashPos-1+WORDS.length) % WORDS.length; renderFlash();
+});
+document.getElementById('flashShuffle').addEventListener('click', ()=>{
+  flashOrder = shuffle(flashOrder); flashPos = 0; renderFlash();
+});
+document.getElementById('flashSound').addEventListener('click', ()=>{
+  speak(WORDS[flashOrder[flashPos]].en);
+});
+renderFlash();
+
+/* ============ TAB 2: MEMORY ============ */
+function buildMemory(){
+  const grid = document.getElementById('memGrid');
+  grid.innerHTML = '';
+  document.getElementById('memStatus').textContent = '';
+  const cards = [];
+  WORDS.forEach((w,i)=>{
+    cards.push({idx:i, text:w.en, type:'en'});
+    cards.push({idx:i, text:w.ru, type:'ru'});
+  });
+  const order = shuffle(cards);
+  let open = [];
+  let matchedCount = 0;
+  let moves = 0;
+  let lock = false;
+
+  order.forEach((c)=>{
+    const el = document.createElement('div');
+    el.className = 'mem-card';
+    el.textContent = c.text;
+    el.dataset.idx = c.idx;
+    el.addEventListener('click', ()=>{
+      if (lock || el.classList.contains('open') || el.classList.contains('matched')) return;
+      el.classList.add('open');
+      open.push(el);
+      if (open.length === 2) {
+        moves++;
+        lock = true;
+        const [a,b] = open;
+        if (a.dataset.idx === b.dataset.idx) {
+          a.classList.add('matched'); b.classList.add('matched');
+          matchedCount++;
+          open = []; lock = false;
+          document.getElementById('memStatus').textContent = `Пар найдено: ${matchedCount} из ${WORDS.length} · Ходов: ${moves}`;
+          if (matchedCount === WORDS.length) {
+            document.getElementById('memStatus').textContent = `🎉 Все пары найдены за ${moves} ходов!`;
+          }
+        } else {
+          setTimeout(()=>{
+            a.classList.remove('open'); b.classList.remove('open');
+            open = []; lock = false;
+            document.getElementById('memStatus').textContent = `Пар найдено: ${matchedCount} из ${WORDS.length} · Ходов: ${moves}`;
+          }, 650);
+        }
+      }
+    });
+    grid.appendChild(el);
+  });
+  document.getElementById('memStatus').textContent = `Пар найдено: 0 из ${WORDS.length} · Ходов: 0`;
+}
+document.getElementById('memReset').addEventListener('click', buildMemory);
+buildMemory();
+
+/* ============ TAB 3: MATCHING ============ */
+let matchState = {};
+function buildMatch(){
+  const leftEl = document.getElementById('matchLeft');
+  const rightEl = document.getElementById('matchRight');
+  leftEl.innerHTML = ''; rightEl.innerHTML = '';
+  document.getElementById('score3').className = 'score-banner';
+  document.getElementById('score3').textContent = '';
+  const leftOrder = shuffle(PHRASES.map((p,i)=>i));
+  const rightOrder = shuffle(PHRASES.map((p,i)=>i));
+  matchState = { selectedLeft: null, selectedRight: null, solved: new Set(), mistakes: 0 };
+
+  leftOrder.forEach(idx=>{
+    const d = document.createElement('div');
+    d.className = 'match-item'; d.textContent = PHRASES[idx].en;
+    d.dataset.idx = idx; d.dataset.side = 'left';
+    d.addEventListener('click', onMatchClick);
+    leftEl.appendChild(d);
+  });
+  rightOrder.forEach(idx=>{
+    const d = document.createElement('div');
+    d.className = 'match-item'; d.textContent = PHRASES[idx].ru;
+    d.dataset.idx = idx; d.dataset.side = 'right';
+    d.addEventListener('click', onMatchClick);
+    rightEl.appendChild(d);
+  });
+}
+function onMatchClick(e){
+  const el = e.currentTarget;
+  if (el.classList.contains('matched-dim')) return;
+  const side = el.dataset.side;
+  if (side === 'left') {
+    document.querySelectorAll('#matchLeft .match-item').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected'); matchState.selectedLeft = el;
+  } else {
+    document.querySelectorAll('#matchRight .match-item').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected'); matchState.selectedRight = el;
+  }
+  if (matchState.selectedLeft && matchState.selectedRight) {
+    const l = matchState.selectedLeft, r = matchState.selectedRight;
+    if (l.dataset.idx === r.dataset.idx) {
+      l.classList.remove('selected'); r.classList.remove('selected');
+      l.classList.add('correct','matched-dim'); r.classList.add('correct','matched-dim');
+      matchState.solved.add(l.dataset.idx);
+      matchState.selectedLeft = null; matchState.selectedRight = null;
+      if (matchState.solved.size === PHRASES.length) {
+        const banner = document.getElementById('score3');
+        banner.classList.add('show', matchState.mistakes === 0 ? 'great' : 'ok');
+        banner.textContent = matchState.mistakes === 0
+          ? 'Отлично! Все пары найдены без ошибок 🎉'
+          : `Все пары найдены! Ошибок: ${matchState.mistakes}.`;
+      }
+    } else {
+      matchState.mistakes++;
+      l.classList.add('wrong'); r.classList.add('wrong');
+      setTimeout(()=>{ l.classList.remove('wrong','selected'); r.classList.remove('wrong','selected'); }, 450);
+      matchState.selectedLeft = null; matchState.selectedRight = null;
+    }
+  }
+}
+document.getElementById('reset3').addEventListener('click', buildMatch);
+buildMatch();
+
+/* ============ TAB 4: GAP FILL ============ */
+function buildGaps(){
+  const list = document.getElementById('gapList');
+  list.innerHTML = '';
+  document.getElementById('score4').className = 'score-banner';
+  document.getElementById('score4').textContent = '';
+  GAPS.forEach((g, i)=>{
+    const options = shuffle([g.answer, ...g.wrong]);
+    const wrap = document.createElement('div');
+    wrap.className = 'gap-item';
+    wrap.innerHTML = `
+      <div class="gap-sentence">${i+1}. ${g.before}
+        <select class="gap-select" data-idx="${i}">
+          <option value="">— выбрать —</option>
+          ${options.map(o=>`<option value="${o}">${o}</option>`).join('')}
+        </select>
+        ${g.after}
+      </div>`;
+    list.appendChild(wrap);
+  });
+}
+document.getElementById('check4').addEventListener('click', ()=>{
+  let correct = 0;
+  document.querySelectorAll('.gap-select').forEach(sel=>{
+    const i = +sel.dataset.idx;
+    sel.classList.remove('correct','wrong');
+    if (sel.value === GAPS[i].answer) { sel.classList.add('correct'); correct++; }
+    else if (sel.value !== '') sel.classList.add('wrong');
+  });
+  const banner = document.getElementById('score4');
+  banner.className = 'score-banner show ' + (correct===GAPS.length ? 'great' : correct>=GAPS.length*0.6 ? 'ok' : 'retry');
+  banner.textContent = `Правильно: ${correct} из ${GAPS.length}`;
+});
+document.getElementById('reset4').addEventListener('click', buildGaps);
+buildGaps();
+
+/* ============ TAB 5: QUIZ ============ */
+function buildQuiz(){
+  const list = document.getElementById('quizList');
+  list.innerHTML = '';
+  document.getElementById('score5').className = 'score-banner';
+  document.getElementById('score5').textContent = '';
+  QUIZ.forEach((q,i)=>{
+    const wrap = document.createElement('div');
+    wrap.className = 'quiz-q'; wrap.dataset.idx = i;
+    wrap.innerHTML = `
+      <div class="q-text">${i+1}. ${q.text}</div>
+      <div class="quiz-opts">
+        ${q.options.map(o=>`<button class="quiz-opt" data-val="${o}">${o}</button>`).join('')}
+      </div>`;
+    list.appendChild(wrap);
+  });
+  document.querySelectorAll('#t5 .quiz-opt').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const qEl = e.currentTarget.closest('.quiz-q');
+      qEl.querySelectorAll('.quiz-opt').forEach(b=>b.classList.remove('chosen'));
+      e.currentTarget.classList.add('chosen');
+    });
+  });
+}
+document.getElementById('check5').addEventListener('click', ()=>{
+  let correct = 0, answered = 0;
+  document.querySelectorAll('#t5 .quiz-q').forEach(qEl=>{
+    const i = +qEl.dataset.idx;
+    const chosen = qEl.querySelector('.quiz-opt.chosen');
+    qEl.querySelectorAll('.quiz-opt').forEach(b=>{
+      b.classList.add('disabled');
+      if (b.dataset.val === QUIZ[i].answer) b.classList.add('correct');
+    });
+    if (chosen) {
+      answered++;
+      if (chosen.dataset.val === QUIZ[i].answer) correct++;
+      else chosen.classList.add('wrong');
+    }
+  });
+  const banner = document.getElementById('score5');
+  banner.className = 'score-banner show ' + (correct===QUIZ.length ? 'great' : correct>=QUIZ.length*0.6 ? 'ok' : 'retry');
+  banner.textContent = `Правильно: ${correct} из ${QUIZ.length}` + (answered<QUIZ.length ? ` (отвечено: ${answered})` : '');
+});
+document.getElementById('reset5').addEventListener('click', buildQuiz);
+buildQuiz();
+
+/* ============ TAB 6: SCRAMBLE ============ */
+let scrOrder = shuffle(WORDS.map((_,i)=>i));
+let scrPos = 0;
+let scrChosen = [];
+function buildScramble(){
+  const idx = scrOrder[scrPos];
+  const words = WORDS[idx].en.split(' ');
+  const pool = shuffle(words.map((w,i)=>({w, key:i})));
+  scrChosen = [];
+  document.getElementById('scrCounter').textContent =
+    `Слово ${scrPos+1} из ${WORDS.length} · перевод: «${WORDS[idx].ru}»`;
+  document.getElementById('scrTarget').innerHTML = '';
+  document.getElementById('scrStatus').textContent = '';
+  const poolEl = document.getElementById('scrPool');
+  poolEl.innerHTML = '';
+  pool.forEach(item=>{
+    const chip = document.createElement('div');
+    chip.className = 'word-chip';
+    chip.textContent = item.w;
+    chip.dataset.key = item.key;
+    chip.addEventListener('click', ()=>{
+      if (chip.classList.contains('placed')) return;
+      chip.classList.add('placed');
+      scrChosen.push({w:item.w, el:chip});
+      renderScrTarget();
+    });
+    poolEl.appendChild(chip);
+  });
+}
+function renderScrTarget(){
+  const target = document.getElementById('scrTarget');
+  target.innerHTML = '';
+  scrChosen.forEach((c, pos)=>{
+    const chip = document.createElement('div');
+    chip.className = 'word-chip';
+    chip.textContent = c.w;
+    chip.addEventListener('click', ()=>{
+      c.el.classList.remove('placed');
+      scrChosen.splice(pos,1);
+      renderScrTarget();
+    });
+    target.appendChild(chip);
+  });
+}
+document.getElementById('scrClear').addEventListener('click', ()=>{
+  document.querySelectorAll('#scrPool .word-chip').forEach(c=>c.classList.remove('placed'));
+  scrChosen = []; renderScrTarget();
+  document.getElementById('scrStatus').textContent = '';
+});
+document.getElementById('scrCheck').addEventListener('click', ()=>{
+  const idx = scrOrder[scrPos];
+  const built = scrChosen.map(c=>c.w).join(' ');
+  const status = document.getElementById('scrStatus');
+  if (built.toLowerCase() === WORDS[idx].en.toLowerCase()) {
+    status.style.color = 'var(--good)';
+    status.textContent = '✓ Верно!';
+  } else {
+    status.style.color = 'var(--bad)';
+    status.textContent = `✗ Пока не так. Правильный ответ: «${WORDS[idx].en}»`;
+  }
+});
+document.getElementById('scrNext').addEventListener('click', ()=>{
+  scrPos = (scrPos+1) % WORDS.length;
+  if (scrPos === 0) scrOrder = shuffle(WORDS.map((_,i)=>i));
+  buildScramble();
+});
+buildScramble();
+
+/* ============ TAB 7: LISTENING ============ */
+let lisOrder = shuffle(WORDS.map((_,i)=>i));
+let lisPos = 0;
+function buildListening(){
+  document.getElementById('score7').className = 'score-banner';
+  document.getElementById('score7').textContent = '';
+  const idx = lisOrder[lisPos];
+  document.getElementById('lisCounter').textContent = `Вопрос ${lisPos+1} из ${WORDS.length}`;
+  const wrongPool = WORDS.filter((_,i)=>i!==idx).map(w=>w.ru);
+  const options = shuffle([WORDS[idx].ru, ...shuffle(wrongPool).slice(0,2)]);
+  const opts = document.getElementById('lisOpts');
+  opts.innerHTML = '';
+  options.forEach(o=>{
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = o;
+    b.addEventListener('click', ()=>{
+      opts.querySelectorAll('.quiz-opt').forEach(x=>x.classList.add('disabled'));
+      const banner = document.getElementById('score7');
+      if (o === WORDS[idx].ru) {
+        b.classList.add('correct');
+        banner.className = 'score-banner show great';
+        banner.textContent = '✓ Верно!';
+      } else {
+        b.classList.add('wrong');
+        opts.querySelectorAll('.quiz-opt').forEach(x=>{ if (x.textContent === WORDS[idx].ru) x.classList.add('correct'); });
+        banner.className = 'score-banner show retry';
+        banner.textContent = `✗ Правильный перевод: «${WORDS[idx].ru}»`;
+      }
+    });
+    opts.appendChild(b);
+  });
+}
+document.getElementById('lisSound').addEventListener('click', ()=>{
+  speak(WORDS[lisOrder[lisPos]].en);
+});
+document.getElementById('lisNext').addEventListener('click', ()=>{
+  lisPos = (lisPos+1) % WORDS.length;
+  if (lisPos === 0) lisOrder = shuffle(WORDS.map((_,i)=>i));
+  buildListening();
+});
+document.getElementById('lisReset').addEventListener('click', ()=>{
+  lisOrder = shuffle(WORDS.map((_,i)=>i)); lisPos = 0; buildListening();
+});
+buildListening();
+
+/* ============ TAB 8: SPEED ROUND ============ */
+let speedQs = [];
+let speedPos = 0;
+let speedScore = 0;
+let speedTimer = null;
+let speedTimeLeft = 0;
+const SPEED_TOTAL = 10;
+const SPEED_SECONDS = 8;
+
+function startSpeed(){
+  document.getElementById('speedResult').style.display = 'none';
+  document.getElementById('speedGame').style.display = 'block';
+  speedQs = [];
+  const order = shuffle(WORDS.map((_,i)=>i));
+  for (let i=0;i<SPEED_TOTAL;i++){
+    speedQs.push(order[i % WORDS.length]);
+  }
+  speedPos = 0; speedScore = 0;
+  nextSpeedQ();
+}
+function nextSpeedQ(){
+  clearInterval(speedTimer);
+  if (speedPos >= speedQs.length) { finishSpeed(); return; }
+  const idx = speedQs[speedPos];
+  document.getElementById('speedProgress').textContent = `Вопрос ${speedPos+1} / ${speedQs.length}`;
+  document.getElementById('speedScore').textContent = `Счёт: ${speedScore}`;
+  document.getElementById('speedQ').textContent = WORDS[idx].en;
+  const wrongPool = WORDS.filter((_,i)=>i!==idx).map(w=>w.ru);
+  const options = shuffle([WORDS[idx].ru, ...shuffle(wrongPool).slice(0,3)]);
+  const opts = document.getElementById('speedOpts');
+  opts.innerHTML = '';
+  let answered = false;
+  options.forEach(o=>{
+    const b = document.createElement('button');
+    b.className = 'quiz-opt';
+    b.textContent = o;
+    b.addEventListener('click', ()=>{
+      if (answered) return;
+      answered = true;
+      clearInterval(speedTimer);
+      opts.querySelectorAll('.quiz-opt').forEach(x=>x.classList.add('disabled'));
+      if (o === WORDS[idx].ru) { b.classList.add('correct'); speedScore++; }
+      else {
+        b.classList.add('wrong');
+        opts.querySelectorAll('.quiz-opt').forEach(x=>{ if (x.textContent === WORDS[idx].ru) x.classList.add('correct'); });
+      }
+      setTimeout(()=>{ speedPos++; nextSpeedQ(); }, 550);
+    });
+    opts.appendChild(b);
+  });
+  speedTimeLeft = SPEED_SECONDS * 10;
+  const fill = document.getElementById('speedFill');
+  fill.style.width = '100%';
+  speedTimer = setInterval(()=>{
+    speedTimeLeft--;
+    fill.style.width = Math.max(0,(speedTimeLeft/(SPEED_SECONDS*10))*100) + '%';
+    if (speedTimeLeft <= 0) {
+      clearInterval(speedTimer);
+      if (!answered) {
+        answered = true;
+        opts.querySelectorAll('.quiz-opt').forEach(x=>{
+          x.classList.add('disabled');
+          if (x.textContent === WORDS[idx].ru) x.classList.add('correct');
+        });
+        setTimeout(()=>{ speedPos++; nextSpeedQ(); }, 700);
+      }
+    }
+  }, 100);
+}
+function finishSpeed(){
+  document.getElementById('speedGame').style.display = 'none';
+  document.getElementById('speedResult').style.display = 'block';
+  document.getElementById('speedFinalScore').textContent = `${speedScore} / ${speedQs.length}`;
+  const pct = speedScore / speedQs.length;
+  document.getElementById('speedFinalMsg').textContent =
+    pct === 1 ? 'Превосходно! Все слова выучены 🎉' :
+    pct >= 0.7 ? 'Хороший результат! Ещё немного практики.' :
+    'Повтори слова и попробуй снова — ты справишься!';
+}
+document.getElementById('speedStart').addEventListener('click', startSpeed);
+document.getElementById('speedGame').style.display = 'none';
+</script>
+</body>
+</html>
