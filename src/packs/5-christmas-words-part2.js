@@ -67,34 +67,6 @@ const DRILLS = [
       { id: "ginger", ru: "В пряниках много имбиря.", en: "There's a lot of ginger in gingerbread.", key: "ginger" },
       { id: "wreath", ru: "Венок висит на двери.", en: "The wreath is hanging on the door.", key: "wreath" }
     ] },
-  { type: "tf", title: "Верно или неверно?", short: "Верно?", instr: "Прочитай и скажи, верно это или нет.",
-    items: [
-      { id: "both", t: "«Both» means only one of two things.", ok: false, fix: "«Both» means the two things together, not just one." },
-      { id: "festivelights", t: "«Festive lights» are the decorative lights used at celebrations like Christmas.", ok: true },
-      { id: "during", t: "«During the holidays» means «before the holidays start».", ok: false, fix: "«During the holidays» means «while the holidays are happening»." },
-      { id: "christmasmarket", t: "A Christmas market usually sells gifts, food and decorations.", ok: true },
-      { id: "outdoor", t: "«Outdoor» means inside a building.", ok: false, fix: "«Outdoor» means outside, not inside a building." },
-      { id: "gift", t: "A «gift» is the same as a «present».", ok: true },
-      { id: "spicy", t: "«Spicy» food has a strong taste, for example from ginger or pepper.", ok: true },
-      { id: "madeof", t: "«Made of» tells us what material something is built from.", ok: true }
-    ] },
-  { type: "sort", title: "Слово или фраза?", short: "Группы", instr: "Разложи по группам: это одно слово или целая фраза/выражение?",
-    buckets: ["🔤 одно слово", "💬 фраза / выражение"],
-    items: [
-      { id: "both", t: "both", b: 0 },
-      { id: "used", t: "used", b: 0 },
-      { id: "during", t: "during", b: 0 },
-      { id: "gingerbread", t: "gingerbread", b: 0 },
-      { id: "outdoor", t: "outdoor", b: 0 },
-      { id: "indoor", t: "indoor", b: 0 },
-      { id: "gift", t: "gift", b: 0 },
-      { id: "ginger", t: "ginger", b: 0 },
-      { id: "spicy", t: "spicy", b: 0 },
-      { id: "wreath", t: "wreath", b: 0 },
-      { id: "festivelights", t: "festive lights", b: 1 },
-      { id: "christmasmarket", t: "Christmas market", b: 1 },
-      { id: "madeof", t: "made of", b: 1 }
-    ] },
   { type: "rule", title: "Множественное число: -f / -fe → -ves", short: "Правило", instr: "Прочитай правило — оно пригодится при разговоре о венках, подарках и других вещах во множественном числе.",
     blocks: [
       { h: "Если слово заканчивается на f или fe", lines: [

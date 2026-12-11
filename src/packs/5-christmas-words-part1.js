@@ -67,32 +67,4 @@ const DRILLS = [
       { id: "dark", ru: "Зимой рано темнеет.", en: "It gets dark early in winter.", key: "dark" },
       { id: "cosy", ru: "В этом кафе очень уютно.", en: "This café is very cosy.", key: "cosy" }
     ] },
-  { type: "tf", title: "Верно или неверно?", short: "Верно?", instr: "Прочитай и скажи, верно это или нет.",
-    items: [
-      { id: "weekend2", t: "«At the weekend» means «in the middle of the week».", ok: false, fix: "«At the weekend» means Saturday and Sunday." },
-      { id: "wet", t: "«Wet» is the opposite of «dry».", ok: true },
-      { id: "dark", t: "In winter, it gets dark very late in the evening.", ok: false, fix: "In winter, it gets dark very early." },
-      { id: "prefer", t: "«I prefer tea» means «I like tea more».", ok: true },
-      { id: "cosy", t: "«Cosy» describes a place that feels warm and comfortable.", ok: true },
-      { id: "celebrate", t: "«To celebrate» means to clean the house.", ok: false, fix: "«To celebrate» means to mark a special event with joy." },
-      { id: "decorate", t: "«To decorate» means to make something look nice with lights, colours, etc.", ok: true },
-      { id: "activities", t: "«Activities» are things you do for fun or as a hobby.", ok: true }
-    ] },
-  { type: "sort", title: "Слово или фраза?", short: "Группы", instr: "Разложи по группам: это одно слово или целая фраза/выражение?",
-    buckets: ["🔤 одно слово", "💬 фраза / выражение"],
-    items: [
-      { id: "wet", t: "wet", b: 0 },
-      { id: "dark", t: "dark", b: 0 },
-      { id: "prefer", t: "prefer", b: 0 },
-      { id: "cosy", t: "cosy", b: 0 },
-      { id: "activities", t: "activities", b: 0 },
-      { id: "celebrate", t: "celebrate", b: 0 },
-      { id: "decorate", t: "decorate", b: 0 },
-      { id: "weekend2", t: "at the weekend", b: 1 },
-      { id: "bucketlist", t: "bucket list", b: 1 },
-      { id: "skatingrink", t: "skating rink", b: 1 },
-      { id: "whatwouldyoulike", t: "What would you like…?", b: 1 },
-      { id: "makeyoufeel", t: "make you feel", b: 1 },
-      { id: "waitfortheholiday", t: "wait for the holiday", b: 1 }
-    ] }
 ];
