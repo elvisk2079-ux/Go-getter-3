@@ -67,6 +67,8 @@ const DRILLS = [
       { id: "ginger", ru: "В пряниках много имбиря.", en: "There's a lot of ginger in gingerbread.", key: "ginger" },
       { id: "wreath", ru: "Венок висит на двери.", en: "The wreath is hanging on the door.", key: "wreath" }
     ] },
+  { type: "ru2en", title: "Переведи с русского", short: "RU → EN", instr: "Прочитай слово или фразу по-русски и выбери английский вариант." },
+  { type: "write", title: "Напиши по-английски", short: "Напиши", instr: "Прочитай перевод и напиши слово или фразу по-английски." },
   { type: "rule", title: "Множественное число: -f / -fe → -ves", short: "Правило", instr: "Прочитай правило — оно пригодится при разговоре о венках, подарках и других вещах во множественном числе.",
     blocks: [
       { h: "Если слово заканчивается на f или fe", lines: [
